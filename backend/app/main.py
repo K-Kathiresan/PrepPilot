@@ -4,6 +4,8 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.core.database import engine
+from app.api.resume import router as resume_router
+
 
 app = FastAPI(
     title="PrepPilot API",
@@ -18,9 +20,11 @@ app.add_middleware(
         "http://127.0.0.1:5173"
     ],
     allow_credentials=False,
-    allow_methods=["GET"],
+    allow_methods=["GET", "POST"],
     allow_headers=["*"]
 )
+
+app.include_router(resume_router)
 
 
 @app.get("/")

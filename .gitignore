@@ -28,3 +28,9 @@ uploads/
 # OS
 .DS_Store
 Thumbs.db
+# Generated test fixtures
+backend/tests/fixtures/
+
+# Python cache
+__pycache__/
+*.pyc
