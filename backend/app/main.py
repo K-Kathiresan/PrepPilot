@@ -7,7 +7,7 @@ from app.core.database import engine
 from app.api.resume import router as resume_router
 
 from app.api.analysis import router as analysis_router
-
+from app.api.company import router as company_router
 
 app = FastAPI(
     title="PrepPilot API",
@@ -28,6 +28,7 @@ app.add_middleware(
 
 app.include_router(resume_router)
 app.include_router(analysis_router)
+app.include_router(company_router)
 
 @app.get("/")
 def root():
