@@ -1,3 +1,4 @@
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
@@ -5,15 +6,17 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.core.database import engine
 from app.api.resume import router as resume_router
-
 from app.api.analysis import router as analysis_router
 from app.api.company import router as company_router
+from app.api.interview import router as interview_router
+
 
 app = FastAPI(
     title="PrepPilot API",
     description="AI-powered personalised placement preparation platform",
     version="1.0.0"
 )
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -26,9 +29,12 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
+
 app.include_router(resume_router)
 app.include_router(analysis_router)
 app.include_router(company_router)
+app.include_router(interview_router)
+
 
 @app.get("/")
 def root():
