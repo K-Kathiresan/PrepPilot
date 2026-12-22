@@ -1,76 +1,33 @@
-import { useEffect, useState } from "react";
-import api from "./services/api";
 
-function App() {
-  const [backend, setBackend] = useState("Checking...");
-  const [database, setDatabase] = useState("Checking...");
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
 
-  useEffect(() => {
-    api
-      .get("/api/health")
-      .then((response) => {
-        setBackend(
-          response.data.status === "healthy"
-            ? "Connected"
-            : "Unavailable"
-        );
-      })
-      .catch(() => setBackend("Disconnected"));
+import AppLayout from "./layouts/AppLayout";
+import Dashboard from "./pages/Dashboard";
+import Analysis from "./pages/Analysis";
+import CompanyIntel from "./pages/CompanyIntel";
+import Interview from "./pages/Interview";
 
-    api
-      .get("/api/health/db")
-      .then((response) => {
-        setDatabase(
-          response.data.status === "connected"
-            ? "Connected"
-            : "Unavailable"
-        );
-      })
-      .catch(() => setDatabase("Disconnected"));
-  }, []);
-
-  const systems = [
-    { name: "React Frontend", status: "Connected" },
-    { name: "FastAPI Backend", status: backend },
-    { name: "MySQL Database", status: database },
-  ];
-
+export default function App() {
   return (
-    <main className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-6">
-      <div className="w-full max-w-lg">
-        <h1 className="text-4xl font-bold text-blue-400">
-          PrepPilot
-        </h1>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<AppLayout />}>
+          <Route index element={<Dashboard />} />
 
-        <p className="text-slate-400 mt-2 mb-8">
-          System Status — Development Environment
-        </p>
+          <Route path="analysis" element={<Analysis />} />
 
-        <div className="space-y-4">
-          {systems.map((system) => (
-            <div
-              key={system.name}
-              className="flex justify-between items-center bg-slate-900 border border-slate-800 rounded-xl p-5"
-            >
-              <span>{system.name}</span>
+          <Route path="company" element={<CompanyIntel />} />
 
-              <span
-                className={
-                  system.status === "Connected"
-                    ? "text-green-400"
-                    : system.status === "Checking..."
-                    ? "text-yellow-400"
-                    : "text-red-400"
-                }
-              >
-                {system.status}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </main>
+          <Route path="interview" element={<Interview />} />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
-
-export default App;
