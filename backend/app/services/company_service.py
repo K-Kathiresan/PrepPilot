@@ -20,7 +20,15 @@ COMPANY_DOMAINS = {
     "infosys": "infosys.com",
     "wipro": "wipro.com",
     "cognizant": "cognizant.com",
-    "accenture": "accenture.com"
+    "accenture": "accenture.com",
+    "capgemini": "capgemini.com",
+    "hcltech": "hcltech.com",
+    "tech mahindra": "techmahindra.com",
+    "ibm": "ibm.com",
+    "deloitte": "deloitte.com",
+    "amazon": "amazon.jobs",
+    "zoho": "zoho.com",
+    "ltimindtree": "ltimindtree.com"
 }
 
 def is_official_source(
