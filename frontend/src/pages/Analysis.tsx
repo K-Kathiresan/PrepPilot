@@ -1,10 +1,6 @@
-
 import { useState } from "react";
-import {
-  Sparkles,
-  Loader2,
-  AlertCircle,
-} from "lucide-react";
+import { usePreparation } from "../context/usePreparation";
+import { Sparkles, Loader2, AlertCircle } from "lucide-react";
 
 import ResumeUpload from "../components/ResumeUpload";
 import AnalysisResult from "../components/AnalysisResult";
@@ -13,19 +9,17 @@ import { uploadResume } from "../services/resumeService";
 import { analyzeResume } from "../services/analysisService";
 import { getApiErrorMessage } from "../services/api";
 
-import type { ResumeExtractionResponse } from "../types/resume";
-import type { AnalysisResponse } from "../types/analysis";
-
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 export default function Analysis() {
-  const [resume, setResume] =
-    useState<ResumeExtractionResponse | null>(null);
-
-  const [jobDescription, setJobDescription] = useState("");
-
-  const [result, setResult] =
-    useState<AnalysisResponse | null>(null);
+  const {
+    resume,
+    setResume,
+    jobDescription,
+    setJobDescription,
+    analysisResult: result,
+    setAnalysisResult: setResult,
+  } = usePreparation();
 
   const [uploading, setUploading] = useState(false);
   const [analyzing, setAnalyzing] = useState(false);
@@ -103,7 +97,6 @@ export default function Analysis() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
-
       {/* Introduction */}
       <section>
         <h1 className="text-2xl font-semibold text-white">
@@ -111,9 +104,8 @@ export default function Analysis() {
         </h1>
 
         <p className="mt-2 text-sm leading-relaxed text-slate-400">
-          Upload your resume and paste the job description
-          to discover your strengths, skill gaps and
-          personalized preparation priorities.
+          Upload your resume and paste the job description to discover your
+          strengths, skill gaps and personalized preparation priorities.
         </p>
       </section>
 
@@ -128,10 +120,7 @@ export default function Analysis() {
         />
 
         <section className="rounded-xl border border-slate-800 bg-slate-900 p-6">
-
-          <h2 className="text-lg font-semibold text-white">
-            Job Description
-          </h2>
+          <h2 className="text-lg font-semibold text-white">Job Description</h2>
 
           <p className="mb-5 mt-2 text-sm text-slate-400">
             Paste the requirements of your target role.
@@ -201,19 +190,15 @@ export default function Analysis() {
         </button>
 
         {analyzing && (
-          <p
-            role="status"
-            className="text-center text-sm text-slate-400"
-          >
-            AI is comparing your resume with the job
-            requirements and generating your preparation plan.
+          <p role="status" className="text-center text-sm text-slate-400">
+            AI is comparing your resume with the job requirements and generating
+            your preparation plan.
           </p>
         )}
       </div>
 
       {/* Complete analysis results */}
       {result && <AnalysisResult result={result} />}
-
     </div>
   );
 }

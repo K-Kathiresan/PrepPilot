@@ -1,6 +1,6 @@
-
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { usePreparation } from "../context/usePreparation";
 
 import axios from "axios";
 
@@ -18,29 +18,29 @@ import { researchCompany } from "../services/companyService";
 
 import CompanyResult from "../components/CompanyResult";
 
-import type {
-  HiringType,
-  CompanyIntelligenceResponse,
-} from "../types/company";
+import type { HiringType } from "../types/company";
 
 const inputClass =
   "w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 disabled:opacity-50";
 
 export default function CompanyIntel() {
-  const [companyName, setCompanyName] = useState("");
-  const [targetRole, setTargetRole] = useState("");
+  const { companyResult: result, setCompanyResult: setResult } =
+    usePreparation();
 
-  const [hiringType, setHiringType] =
-    useState<HiringType>("ON_CAMPUS");
+  const [companyName, setCompanyName] = useState(result?.company_name ?? "");
 
-  const [graduationYear, setGraduationYear] =
-    useState(String(new Date().getFullYear() + 1));
+  const [targetRole, setTargetRole] = useState(result?.target_role ?? "");
+
+  const [hiringType, setHiringType] = useState<HiringType>(
+    result?.hiring_type === "OFF_CAMPUS" ? "OFF_CAMPUS" : "ON_CAMPUS",
+  );
+
+  const [graduationYear, setGraduationYear] = useState(
+    String(result?.graduation_year ?? new Date().getFullYear() + 1),
+  );
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-
-  const [result, setResult] =
-    useState<CompanyIntelligenceResponse | null>(null);
 
   function resetResult() {
     setResult(null);
@@ -62,11 +62,7 @@ export default function CompanyIntel() {
 
     const year = Number(graduationYear);
 
-    if (
-      !Number.isInteger(year) ||
-      year < 2000 ||
-      year > 2100
-    ) {
+    if (!Number.isInteger(year) || year < 2000 || year > 2100) {
       setError("Please enter a valid graduation year.");
       return;
     }
@@ -88,18 +84,16 @@ export default function CompanyIntel() {
 
         if (err.code === "ECONNABORTED") {
           setError(
-            "Research is taking longer than expected. Please try again later."
+            "Research is taking longer than expected. Please try again later.",
           );
         } else if (typeof detail === "string") {
           setError(detail);
         } else if (!err.response) {
           setError(
-            "Unable to connect to the backend. Please check whether the server is running."
+            "Unable to connect to the backend. Please check whether the server is running.",
           );
         } else {
-          setError(
-            "Unable to complete company research. Please try again."
-          );
+          setError("Unable to complete company research. Please try again.");
         }
       } else {
         setError("An unexpected error occurred.");
@@ -111,16 +105,13 @@ export default function CompanyIntel() {
 
   return (
     <section className="mx-auto max-w-7xl space-y-6">
-
       {/* Page heading */}
       <div>
-        <h1 className="text-2xl font-bold text-white">
-          Company Intelligence
-        </h1>
+        <h1 className="text-2xl font-bold text-white">Company Intelligence</h1>
 
         <p className="mt-2 text-sm text-slate-400">
-          Research your target company and prepare for its
-          potential recruitment process.
+          Research your target company and prepare for its potential recruitment
+          process.
         </p>
       </div>
 
@@ -144,7 +135,6 @@ export default function CompanyIntel() {
 
         <form onSubmit={handleResearch} className="space-y-5">
           <div className="grid gap-5 md:grid-cols-2">
-
             {/* Company name */}
             <div>
               <label
@@ -272,9 +262,7 @@ export default function CompanyIntel() {
         >
           <AlertCircle className="h-5 w-5 shrink-0 text-red-400" />
 
-          <p className="text-sm text-red-400">
-            {error}
-          </p>
+          <p className="text-sm text-red-400">{error}</p>
         </div>
       )}
 
@@ -291,9 +279,9 @@ export default function CompanyIntel() {
           </h3>
 
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-slate-400">
-            PrepPilot is retrieving available recruitment
-            information and generating a personalized preparation
-            roadmap. Cached research may be available sooner.
+            PrepPilot is retrieving available recruitment information and
+            generating a personalized preparation roadmap. Cached research may
+            be available sooner.
           </p>
 
           <p className="mt-4 text-xs text-slate-500">
@@ -328,8 +316,7 @@ export default function CompanyIntel() {
               {
                 icon: BookOpen,
                 title: "Preparation Topics",
-                description:
-                  "Identify relevant technical and aptitude topics.",
+                description: "Identify relevant technical and aptitude topics.",
               },
               {
                 icon: ShieldCheck,
@@ -344,9 +331,7 @@ export default function CompanyIntel() {
               >
                 <Icon className="mb-3 text-blue-400" size={22} />
 
-                <h4 className="text-sm font-semibold text-white">
-                  {title}
-                </h4>
+                <h4 className="text-sm font-semibold text-white">{title}</h4>
 
                 <p className="mt-2 text-xs leading-relaxed text-slate-400">
                   {description}
@@ -358,9 +343,7 @@ export default function CompanyIntel() {
       )}
 
       {/* Research result */}
-      {result && !loading && (
-        <CompanyResult result={result} />
-      )}
+      {result && !loading && <CompanyResult result={result} />}
     </section>
   );
 }
