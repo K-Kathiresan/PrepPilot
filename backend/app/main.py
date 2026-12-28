@@ -1,4 +1,3 @@
-
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
@@ -9,6 +8,7 @@ from app.api.resume import router as resume_router
 from app.api.analysis import router as analysis_router
 from app.api.company import router as company_router
 from app.api.interview import router as interview_router
+from app.api.learning import router as learning_router
 
 
 app = FastAPI(
@@ -34,6 +34,7 @@ app.include_router(resume_router)
 app.include_router(analysis_router)
 app.include_router(company_router)
 app.include_router(interview_router)
+app.include_router(learning_router)
 
 
 @app.get("/")
